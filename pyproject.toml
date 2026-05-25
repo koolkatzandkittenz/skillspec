@@ -1,0 +1,56 @@
+[project]
+name = "skillspec-workspace"
+version = "0.0.0"
+description = "Workspace root for skillspec packages"
+requires-python = ">=3.11"
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+    "mypy>=1.10",
+    "ruff>=0.5",
+    "anyio>=4.4",
+    "prek>=0.3",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"packages/skillspec-cli/src/skillspec_cli/main.py" = ["B008"]
+# Marimo notebooks: PascalCase class names are reactive dependency identifiers
+# (function arguments), not conventional variable names — N803/N806 don't apply.
+# E501 is suppressed for long f-string lines inside Markdown cell content.
+"examples/*.py" = ["N803", "N806", "E501"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+exclude = ["tests/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+addopts = "--import-mode=importlib"
+testpaths = [
+    "packages/skillspec-core/tests",
+    "packages/skillspec-runners/tests",
+    "packages/skillspec-serve-mcp/tests",
+    "packages/skillspec-serve-anthropic/tests",
+    "packages/skillspec-serve-openai/tests",
+    "packages/skillspec-cli/tests",
+    "tests",
+]
+markers = [
+    "docker: requires a running Docker daemon",
+    "modal: requires a configured Modal account",
+    "conformance: cross-package end-to-end conformance tests",
+]
