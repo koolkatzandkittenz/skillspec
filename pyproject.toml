@@ -3,9 +3,15 @@ name = "skillspec-workspace"
 version = "0.0.0"
 description = "Workspace root for skillspec packages"
 requires-python = ">=3.11"
+dependencies = [
+    "skillspec-cli",
+]
 
 [tool.uv.workspace]
 members = ["packages/*"]
+
+[tool.uv.sources]
+skillspec-cli = { workspace = true }
 
 [tool.uv]
 dev-dependencies = [
@@ -27,15 +33,19 @@ select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
 "packages/skillspec-cli/src/skillspec_cli/main.py" = ["B008"]
-# Marimo notebooks: PascalCase class names are reactive dependency identifiers
-# (function arguments), not conventional variable names — N803/N806 don't apply.
-# E501 is suppressed for long f-string lines inside Markdown cell content.
-"examples/*.py" = ["N803", "N806", "E501"]
 
 [tool.mypy]
 strict = true
 python_version = "3.11"
 exclude = ["tests/"]
+
+[[tool.mypy.overrides]]
+module = ["httpx", "fastmcp"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["skillspec_serve_mcp.*"]
+disallow_untyped_decorators = false
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

@@ -6,8 +6,8 @@ Models, sources, provider, and builder for skillspec — the framework-agnostic
 ## Install
 
 ```bash
-pip install skillspec-core
-pip install "skillspec-core[http]"    # adds HttpSkillsSource via httpx
+uv add skillspec-core
+uv add "skillspec-core[http]"    # adds HttpSkillsSource via httpx
 ```
 
 ## Quick start

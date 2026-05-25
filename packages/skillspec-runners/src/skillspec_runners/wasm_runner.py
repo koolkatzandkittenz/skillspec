@@ -36,7 +36,7 @@ class WasmRunner:
         except ImportError as e:
             raise ImportError(
                 "WasmRunner requires the [wasm] extra. "
-                "Install with: pip install 'skillspec-runners[wasm]'"
+                "Install with: uv add 'skillspec-runners[wasm]'"
             ) from e
         self._config = config or WasmRunnerConfig()
 

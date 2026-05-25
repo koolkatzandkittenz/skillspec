@@ -55,7 +55,7 @@ class HttpSkillsSource:
             import httpx  # noqa: F401
         except ImportError as e:
             raise ImportError(
-                "HttpSkillsSource requires httpx. Install with: pip install 'skillspec-core[http]'"
+                "HttpSkillsSource requires httpx. Install with: uv add 'skillspec-core[http]'"
             ) from e
         self._catalog_url = catalog_url
         self._headers = headers or {}

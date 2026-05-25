@@ -37,7 +37,7 @@ class ModalRunner:
         except ImportError as e:
             raise ImportError(
                 "ModalRunner requires the [modal] extra. "
-                "Install with: pip install 'skillspec-runners[modal]'"
+                "Install with: uv add 'skillspec-runners[modal]'"
             ) from e
         self._config = config or ModalRunnerConfig()
 

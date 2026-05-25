@@ -3,7 +3,7 @@
 A framework-agnostic Python library for loading, composing, and serving
 [Agent Skills](https://agentskills.io) to any agent.
 
-Each package installs independently via `pip install <package-name>`; runners and serving surfaces are opt-in extras.
+Library packages install independently via `uv add <package-name>`; runners and serving surfaces are opt-in extras. Once published, the CLI is available as a global tool via `uv tool install skillspec-cli`.
 
 ## Quick start
 

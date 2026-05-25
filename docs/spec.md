@@ -347,8 +347,8 @@ skillspec/
 └── tests/
 ```
 
-`pip install skillspec` pulls core only. Serving surfaces and runners are
-opt-in extras: `pip install "skillspec[mcp,anthropic,docker]"`.
+`uv add skillspec` pulls core only. Serving surfaces and runners are
+opt-in extras: `uv add "skillspec[mcp,anthropic,docker]"`.
 
 ## 9. Compliance with the Agent Skills standard
 

@@ -6,10 +6,10 @@ Script execution sandboxes for skillspec. Each runner implements the
 ## Install
 
 ```bash
-pip install skillspec-runners                  # subprocess + Python runners
-pip install "skillspec-runners[docker]"        # adds DockerRunner
-pip install "skillspec-runners[modal]"         # adds ModalRunner
-pip install "skillspec-runners[wasm]"          # adds WasmRunner
+uv add skillspec-runners                  # subprocess + Python runners
+uv add "skillspec-runners[docker]"        # adds DockerRunner
+uv add "skillspec-runners[modal]"         # adds ModalRunner
+uv add "skillspec-runners[wasm]"          # adds WasmRunner
 ```
 
 ## Runners

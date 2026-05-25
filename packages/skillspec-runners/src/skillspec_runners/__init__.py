@@ -61,7 +61,7 @@ def __getattr__(name: str) -> object:
         except ImportError as e:
             raise ImportError(
                 f"{name} requires the [{extra}] extra. "
-                f"Install with: pip install 'skillspec-runners[{extra}]'"
+                f"Install with: uv add 'skillspec-runners[{extra}]'"
             ) from e
     raise AttributeError(f"module 'skillspec_runners' has no attribute {name!r}")
 

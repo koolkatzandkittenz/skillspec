@@ -54,7 +54,7 @@ class DockerRunner:
         except ImportError as e:
             raise ImportError(
                 "DockerRunner requires the [docker] extra. "
-                "Install with: pip install 'skillspec-runners[docker]'"
+                "Install with: uv add 'skillspec-runners[docker]'"
             ) from e
         self._config = config or DockerRunnerConfig()
 

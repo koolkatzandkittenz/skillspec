@@ -166,7 +166,7 @@ def serve_mcp(
     except ImportError:
         console.print(
             "[red]skillspec-serve-mcp is not installed.[/red] "
-            "Install with: pip install 'skillspec-cli[mcp]'"
+            "Install with: uv add 'skillspec-cli[mcp]'"
         )
         raise typer.Exit(1) from None
 
